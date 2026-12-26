@@ -1,0 +1,390 @@
+.page {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 8rem;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.25rem 0 2rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--dim);
+}
+
+.nav a:hover,
+.nav a.active {
+  color: var(--fg);
+}
+
+.nav a.active::before {
+  content: '▸ ';
+  color: var(--accent);
+}
+
+.toggle {
+  font: inherit;
+  color: var(--dim);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 0.1rem 0.6rem;
+  cursor: pointer;
+}
+
+.toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.footer {
+  margin-top: 4rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+/* dotted-leader table of contents rows */
+.toc {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.toc li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.toc .leader {
+  flex: 1;
+  border-bottom: 1px dotted var(--dim);
+  transform: translateY(-0.3em);
+  min-width: 1rem;
+}
+
+.toc .meta {
+  color: var(--dim);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.box {
+  border: 1px solid var(--line);
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.box h3 {
+  font-size: 1rem;
+  margin-bottom: 0.2rem;
+}
+
+.box p {
+  margin-bottom: 0.4rem;
+}
+
+.tag {
+  color: var(--dim);
+  font-size: 0.85rem;
+}
+
+.lede {
+  font-size: 1.1rem;
+}
+
+@media (max-width: 520px) {
+  .toc li {
+    flex-wrap: wrap;
+  }
+  .toc .leader {
+    display: none;
+  }
+  .toc .meta {
+    width: 100%;
+  }
+}
+
+/* hero */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 1rem;
+}
+
+.hero-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.cat {
+  margin: 0;
+  font-size: 0.62rem;
+  line-height: 1.2;
+  white-space: pre;
+  user-select: none;
+  flex: none;
+}
+
+.c-outline { color: var(--cat-outline); }
+.c-shadow { color: var(--cat-shadow); }
+.c-orange { color: var(--cat-orange); }
+.c-cream { color: var(--cat-cream); }
+.c-mid { color: var(--cat-mid); }
+.c-z { color: var(--accent); font-weight: 700; }
+
+@media (max-width: 640px) {
+  .hero {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+}
+
+/* small cat perched on the theme toggle */
+.toggle-wrap {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 5;
+}
+
+.mini-cat {
+  position: absolute;
+  right: 0.25rem;
+  bottom: calc(100% - 2px);
+  margin: 0;
+  font-size: 0.55rem;
+  line-height: 1.2;
+  white-space: pre;
+  pointer-events: none;
+  user-select: none;
+  transform: scale(0.42);
+  transform-origin: bottom right;
+}
+
+@media (max-width: 520px) {
+  .toggle-wrap {
+    right: 0.75rem;
+    bottom: 0.75rem;
+  }
+  .mini-cat {
+    transform: scale(0.34);
+  }
+}
+
+/* ---------- forms and admin ---------- */
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form.narrow {
+  max-width: 22rem;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: var(--dim);
+  font-size: 0.9rem;
+}
+
+.form label.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--fg);
+}
+
+input,
+textarea {
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 0.4rem 0.6rem;
+  width: 100%;
+}
+
+input[type='checkbox'] {
+  width: auto;
+  accent-color: var(--accent);
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 0.25rem 0.9rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:hover:not(:disabled) {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn.primary {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn.danger {
+  margin-left: auto;
+}
+
+.btn.danger + .btn {
+  margin-left: 0;
+}
+
+.linklike {
+  font: inherit;
+  color: var(--fg);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+.linklike:hover {
+  color: var(--accent);
+}
+
+.error {
+  color: var(--accent);
+  margin: 0;
+}
+
+.ok {
+  color: var(--dim);
+  margin: 0;
+}
+
+.pill {
+  font-size: 0.75rem;
+  color: var(--dim);
+  border: 1px solid var(--line);
+  padding: 0 0.4rem;
+}
+
+.pill.live {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.preview {
+  border: 1px dashed var(--line);
+  padding: 0.5rem 1rem;
+  min-height: 12rem;
+}
+
+/* ---------- rendered markdown ---------- */
+.md h1,
+.md h2,
+.md h3 {
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--fg);
+  margin: 2rem 0 0.6rem;
+}
+
+.md h1 { font-size: 1.4rem; }
+.md h2 { font-size: 1.2rem; }
+.md h3 { font-size: 1.05rem; }
+
+.md pre {
+  overflow-x: auto;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.md pre code {
+  color: var(--fg);
+}
+
+.md blockquote {
+  margin: 0 0 1em;
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+  color: var(--dim);
+}
+
+.md img {
+  max-width: 100%;
+}
+
+.md table {
+  border-collapse: collapse;
+  margin-bottom: 1em;
+}
+
+.md th,
+.md td {
+  border: 1px solid var(--line);
+  padding: 0.25rem 0.6rem;
+}
+
+.md hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
